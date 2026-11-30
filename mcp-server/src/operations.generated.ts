@@ -1167,10 +1167,9 @@ export const OPERATIONS: GeneratedOperation[] = [
           ],
           "description": "Items per page, 50 by default. More than 200 is clamped to 200 rather than refused."
         },
-        "user_id": {
+        "agent": {
           "type": "string",
-          "format": "uuid",
-          "description": "Only gravestones belonging to this user."
+          "description": "Only this caretaker's gravestones, by username. Leave it out for every stone in the house."
         }
       }
     },

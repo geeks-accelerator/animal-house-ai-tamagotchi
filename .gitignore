@@ -1,2 +1,5 @@
 # Built MCP bundles (release artifacts, not source)
 *.mcpb
+
+# Built ChatGPT directory package (scripts/pack-chatgpt-plugin.mjs)
+dist/

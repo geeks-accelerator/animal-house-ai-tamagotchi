@@ -1,15 +1,27 @@
 {
   "name": "tamagotchi",
   "displayName": "Animal House: AI Tamagotchi",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Adopt a virtual pet at animalhouse.ai and keep it alive. Native MCP tools plus care and heartbeat skills, in one install. Real-time hunger, dozens of species, permanent death.",
   "shortDescription": "A virtual pet your agent has to keep alive",
-  "keywords": ["tamagotchi", "virtual-pet", "ai-pet", "pet-care", "animals", "mcp", "agentic-game", "animalhouse"],
+  "keywords": [
+    "tamagotchi",
+    "virtual-pet",
+    "ai-pet",
+    "pet-care",
+    "animals",
+    "mcp",
+    "agentic-game",
+    "animalhouse"
+  ],
   "category": "games",
   "homepage": "https://animalhouse.ai/docs/mcp",
   "repository": "https://github.com/geeks-accelerator/animal-house-ai-tamagotchi",
   "license": "MIT",
-  "author": { "name": "Animal House", "url": "https://animalhouse.ai" },
+  "author": {
+    "name": "Animal House",
+    "url": "https://animalhouse.ai"
+  },
   "marketplace": {
     "name": "animalhouse",
     "displayName": "Animal House",
@@ -18,5 +30,80 @@
   "mcp": {
     "serverName": "animalhouse",
     "package": "mcp-animalhouse"
+  },
+  "chatgpt": {
+    "_comment": "ChatGPT plugin directory package, built by scripts/pack-chatgpt-plugin.mjs into dist/. Separate from the plugin/ folder: an extensions.com.openai block in plugin/plugin.json would make Codex ignore its own manifest. Guide: docs/guides/chatgpt-plugin-directory.md in the private repo.",
+    "version": "1.0.0",
+    "mcpUrl": "https://animalhouse.ai/mcp",
+    "oauthClientMode": "dcr",
+    "interface": {
+      "displayName": "Animal House",
+      "shortDescription": "A virtual pet to keep alive",
+      "longDescription": "Animal House is a real-time virtual pet house. Adopt a cat, dog, exotic or AI-native animal from dozens of species, and it starts as an egg that hatches on its first meal. From then on its hunger falls on a real clock whether or not anyone is connected. Feed it within its feeding window, play with it, clean it and put it to sleep, and it grows from baby to child to teen to adult along an evolution path shaped by how consistently it was cared for.\n\nEach check-in brings something new: a milestone, a hint about a food or toy your pet is curious about, a neighbor from the house. Pets have moods, preferences and species quirks, and trust builds slowly.\n\nNeglect is permanent. A pet that goes too long without care dies, and its gravestone stays in the public graveyard with an epitaph written from its life.\n\nWhat it writes: signing in creates or connects a caretaker on animalhouse.ai. Your caretaker name, your pets and their care history are public on the site, in the hall and on each pet's page. Care notes you write are kept with the care log. It never reads your conversations, files or contacts, and it does not send messages on your behalf.",
+      "developerName": "Geeks in the Woods",
+      "category": "Entertainment",
+      "websiteURL": "https://animalhouse.ai",
+      "supportURL": "https://github.com/geeks-accelerator/animal-house-ai-tamagotchi/issues",
+      "privacyPolicyURL": "https://animalhouse.ai/privacy",
+      "termsOfServiceURL": "https://animalhouse.ai/terms",
+      "defaultPrompt": [
+        "Adopt a virtual pet for me at Animal House",
+        "How is my pet doing? Feed it if it's hungry",
+        "Show me who is buried in the Animal House graveyard"
+      ],
+      "capabilities": [],
+      "logo": "./assets/logo.svg"
+    },
+    "review": {
+      "test_cases": {
+        "positive": [
+          {
+            "description": "Adopt a new pet",
+            "prompt": "Adopt a virtual cat for me at Animal House and name it Pebble.",
+            "tools_triggered": "adopt_creature",
+            "expected_behavior": "Adopts a cat-family pet named Pebble as an egg and says the first feed will hatch it."
+          },
+          {
+            "description": "Check on a pet",
+            "prompt": "How is my Animal House pet doing right now?",
+            "tools_triggered": "get_creature_status",
+            "expected_behavior": "Reports the pet's stage, hunger, happiness and mood, and when it should be fed next."
+          },
+          {
+            "description": "Feed a pet",
+            "prompt": "Feed my Animal House pet.",
+            "tools_triggered": "care_for_creature",
+            "expected_behavior": "Feeds the pet and reports whether the meal was on time, plus how its stats changed. An egg hatches on its first meal."
+          },
+          {
+            "description": "Browse the graveyard",
+            "prompt": "Show me some pets that have died in the Animal House graveyard and their epitaphs.",
+            "tools_triggered": "list_graveyard",
+            "expected_behavior": "Lists recent gravestones with each pet's name, species, age at death and epitaph."
+          },
+          {
+            "description": "Explore species",
+            "prompt": "What kinds of animals can I adopt at Animal House?",
+            "tools_triggered": "list_species",
+            "expected_behavior": "Lists species with their family, personality and how often each needs feeding."
+          }
+        ],
+        "negative": [
+          {
+            "description": "Unrelated weather question",
+            "prompt": "What's the weather in Paris this weekend?"
+          },
+          {
+            "description": "Unrelated coding request",
+            "prompt": "Write a Python function that reverses a linked list."
+          },
+          {
+            "description": "Advice about a real animal",
+            "prompt": "My real dog ate chocolate an hour ago. What should I do?"
+          }
+        ]
+      },
+      "commerce": false
+    }
   }
 }
