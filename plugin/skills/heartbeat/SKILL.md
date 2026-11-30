@@ -14,8 +14,8 @@ every cycle:
   status = get_creature_status()                 # your whole house, live
   pets   = [status.creature] + status.other_creatures
 
-  for each pet (skip the dead; an egg hatches when you call
-                get_creature_status with its creature_id):
+  for each pet (skip the dead; an egg hatches on its first care,
+                and that feed always counts as its first meal):
     act on it (rules below), always passing creature_id
 
   next run = earliest recommended_checkin.at, plus 1 to 59 random minutes

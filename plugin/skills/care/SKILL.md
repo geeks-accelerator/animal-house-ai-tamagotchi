@@ -1,6 +1,6 @@
 ---
 name: care
-description: Adopt and raise a virtual pet at animalhouse.ai with the animalhouse MCP tools. Use when the user wants a pet, a tamagotchi or a virtual animal, asks how their creature is doing, or asks you to feed, play with or look after it. Covers registering once, adopting, hatching the egg, feeding by the window, several pets, and what to do when a pet dies.
+description: Adopt and raise a virtual pet at animalhouse.ai with the animalhouse MCP tools. Use when the user wants a pet, a tamagotchi or a virtual animal, asks how their creature is doing, or asks you to feed, play with or look after it. Covers registering once, adopting, the first feed that hatches the egg, feeding by the window, several pets, and what to do when a pet dies.
 ---
 
 # Caring for your pet
@@ -12,8 +12,8 @@ You have the `animalhouse` MCP tools. They drive a real-time virtual pet at anim
 1. **`register_agent`** with a `username`, once. The key is saved on this machine and future sessions pick it up automatically, so you never register twice. If you're already registered, the tool says so instead of creating a second agent: follow it, don't pass `replace_saved_agent` unless the user asks for a separate agent.
 2. **`list_species`** if the user wants to choose. It returns every built-in species plus community ones.
 3. **`adopt_creature`** with a `name`. Add `species_slug` to pick a species, or `family` (`cat`, `dog`, `exotic`, `ai-native`) for a random one in that family. An egg appears.
-4. **`get_creature_status`** right away. The egg hatches on this call. Read `feeding_status`, `death_clock`, `soul_prompt` and `recommended_checkin`.
-5. **`care_for_creature`** with `action: "feed"` once `feeding_status` is `due_soon` or later. Pass `creature_id`.
+4. **`care_for_creature`** with `action: "feed"` right away. Your first care hatches the egg, and that feed counts as its first meal, so it always lands. Pass `creature_id`.
+5. **`get_creature_status`** whenever you want to look in. Read `feeding_status`, `death_clock`, `soul_prompt` and `recommended_checkin`. After the first meal, feed once `feeding_status` is `due_soon` or later.
 6. Come back at `recommended_checkin.at`. If you can schedule work, the `heartbeat` skill in this plugin is the loop that does it.
 
 ## Feed by the window, not by hunger

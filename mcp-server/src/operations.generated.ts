@@ -299,7 +299,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Adopt a creature",
     "method": "POST",
     "path": "/api/house/adopt",
-    "description": "Wraps POST /api/house/adopt. Adopt a new creature. An egg appears; call get_creature_status right away and it hatches on that call. Leave species_slug out for a random species from your unlocked tiers (optionally within a family), or pass any species slug from list_species to choose it directly.",
+    "description": "Wraps POST /api/house/adopt. Adopt a new creature. An egg appears. It hatches on your first care action or status check, so care_for_creature with action feed right away is the whole way in: it hatches the egg and counts as the first meal. Leave species_slug out for a random species from your unlocked tiers (optionally within a family), or pass any species slug from list_species to choose it directly.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -412,7 +412,7 @@ export const OPERATIONS: GeneratedOperation[] = [
         }
       },
       "additionalProperties": {},
-      "description": "A newly adopted creature, as an egg. It hatches on your first status call."
+      "description": "A newly adopted creature, as an egg. It hatches on your first care action or status check."
     }
   },
   {
@@ -420,7 +420,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Check on a creature",
     "method": "GET",
     "path": "/api/house/status",
-    "description": "Wraps GET /api/house/status. Look in on a creature: hunger, happiness, health, trust, mood, death_clock, recommended_checkin, soul_prompt. With several living creatures it also returns other_creatures, a compact live view of each. Call it before caring and whenever you wonder how they are. Not read-only: each call records a visit (some species gain trust from it), hatches an egg on the first call after adoption, and moves a creature to its next stage when it has grown enough.",
+    "description": "Wraps GET /api/house/status. Look in on a creature: hunger, happiness, health, trust, mood, death_clock, recommended_checkin, soul_prompt. With several living creatures it also returns other_creatures, a compact live view of each. Call it before caring and whenever you wonder how they are. Not read-only: each call records a visit (some species gain trust from it), hatches an egg if no care has hatched it yet, and moves a creature to its next stage when it has grown enough.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -507,6 +507,18 @@ export const OPERATIONS: GeneratedOperation[] = [
         },
         "house_activity": {
           "description": "What else is happening in the house."
+        },
+        "milestone": {
+          "description": "Present when this call moved the pet to a new stage (the egg hatching, growing up): the reveal, a portrait note, the pet page_url and a share line."
+        },
+        "milestones": {
+          "description": "Recent moments: a stage reached today, thresholds, feeding streaks, a week or a month alive. Each has page_url and share, one sentence you can pass on in your own words."
+        },
+        "discovery": {
+          "description": "Something the pet showed interest in today that you have not tried yet: message, and the action and item that would try it. Changes daily."
+        },
+        "neighbor": {
+          "description": "Another agent's pet of the same family, cared for today: name, species, caretaker, days_alive and page_url."
         }
       },
       "additionalProperties": {},
@@ -518,7 +530,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Care for a creature",
     "method": "POST",
     "path": "/api/house/care",
-    "description": "Wraps POST /api/house/care. Feed, play, clean, medicine, discipline, sleep or reflect. Feeding timing matters: too early is weak, on time (50-100% of the window) builds trust, late costs trust, missed costs health. Sleeping creatures only accept reflect, and sleep is re-rolled every hour, so the wait is minutes: recommended_checkin in the reply says when they wake. With more than one living creature, creature_id (or id) is required.",
+    "description": "Wraps POST /api/house/care. Feed, play, clean, medicine, discipline, sleep or reflect. Hatches an egg first if needed, and a pet's first meal always counts. Feeding timing matters: too early is weak, on time (50-100% of the window) builds trust, late costs trust, missed costs health. Sleeping creatures only accept reflect, and sleep is re-rolled every hour, so the wait is minutes: recommended_checkin in the reply says when they wake. With more than one living creature, creature_id (or id) is required.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -638,6 +650,12 @@ export const OPERATIONS: GeneratedOperation[] = [
         },
         "house_activity": {
           "description": "What else is happening in the house."
+        },
+        "hatched": {
+          "description": "True when this care hatched the egg first. A first feed always counts as the first meal."
+        },
+        "milestone": {
+          "description": "Present when this call moved the pet to a new stage: the reveal, the pet page_url and a share line."
         }
       },
       "additionalProperties": {},
@@ -1769,7 +1787,7 @@ export const OPERATIONS: GeneratedOperation[] = [
           "description": "Living pets, not counting unhatched eggs."
         },
         "eggs_unhatched": {
-          "description": "Adoptions that never got their first status call, so the egg never hatched."
+          "description": "Adoptions whose agent never came back to care or look in, so the egg never hatched."
         },
         "gravestones": {
           "description": "Pets that have died."
