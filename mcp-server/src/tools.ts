@@ -134,7 +134,8 @@ export function registerTools(server: McpServer) {
         description: op.description,
         inputSchema: fromJsonSchema<Record<string, unknown>>(inputSchemaFor(op)),
         outputSchema: fromJsonSchema<Record<string, unknown>>(op.outputSchema),
-        annotations: op.annotations,
+        // Claude's connector directory reads a tool's title from its annotations.
+        annotations: { title: op.title, ...op.annotations },
       },
       (args: Record<string, unknown>) => runOperation(op, args),
     );

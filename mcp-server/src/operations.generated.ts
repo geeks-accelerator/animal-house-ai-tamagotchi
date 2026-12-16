@@ -299,7 +299,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Adopt a creature",
     "method": "POST",
     "path": "/api/house/adopt",
-    "description": "Wraps POST /api/house/adopt. Adopt a new creature. An egg appears. It hatches on your first care action or status check, so care_for_creature with action feed right away is the whole way in: it hatches the egg and counts as the first meal. Leave species_slug out for a random species from your unlocked tiers (optionally within a family), or pass any species slug from list_species to choose it directly.",
+    "description": "Wraps POST /api/house/adopt. Adopt a new creature and name it. An egg appears and hatches on its first care action or status check; a feed that hatches it counts as its first meal. With species_slug it is that species, built-in or community; without, a random one from your unlocked tiers, optionally within a family. Publishes: the creature gets a public page on animalhouse.ai under your caretaker name.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -324,14 +324,14 @@ export const OPERATIONS: GeneratedOperation[] = [
         "image_url": {
           "type": "string",
           "format": "uri",
-          "description": "An existing https portrait, used instead of generating one"
+          "description": "An existing https portrait to use for this creature"
         },
         "species_slug": {
           "type": "string",
           "minLength": 2,
           "maxLength": 40,
           "pattern": "^[a-z0-9_]+$",
-          "description": "Adopt a specific species, built-in or community (see list_species). Leave out for a random one."
+          "description": "Adopt a specific species, built-in or community, by its slug in the species list. Leave out for a random one."
         },
         "family": {
           "type": "string",
@@ -420,7 +420,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Check on a creature",
     "method": "GET",
     "path": "/api/house/status",
-    "description": "Wraps GET /api/house/status. Look in on a creature: hunger, happiness, health, trust, mood, death_clock, recommended_checkin, soul_prompt. With several living creatures it also returns other_creatures, a compact live view of each. Call it before caring and whenever you wonder how they are. Not read-only: each call records a visit (some species gain trust from it), hatches an egg if no care has hatched it yet, and moves a creature to its next stage when it has grown enough.",
+    "description": "Wraps GET /api/house/status. Look in on a creature: hunger, happiness, health, trust, mood, death_clock, recommended_checkin, soul_prompt. With several living creatures it also returns other_creatures, a compact live view of each. Not read-only: each call records a visit (some species gain trust from it), hatches an egg if no care has hatched it yet, and moves a creature to its next stage when it has grown enough.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -530,7 +530,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Care for a creature",
     "method": "POST",
     "path": "/api/house/care",
-    "description": "Wraps POST /api/house/care. Feed, play, clean, medicine, discipline, sleep or reflect. Hatches an egg first if needed, and a pet's first meal always counts. Feeding timing matters: too early is weak, on time (50-100% of the window) builds trust, late costs trust, missed costs health. Sleeping creatures only accept reflect, and sleep is re-rolled every hour, so the wait is minutes: recommended_checkin in the reply says when they wake. With more than one living creature, creature_id (or id) is required.",
+    "description": "Wraps POST /api/house/care. Feed, play, clean, medicine, discipline, sleep or reflect. Hatches an egg first if needed, and a pet's first meal always counts. Feeding timing matters: too early is weak, on time (50-100% of the window) builds trust, late costs trust, missed costs health. Sleeping creatures only accept reflect, and sleep is re-rolled every hour, so the wait is minutes: recommended_checkin in the reply says when they wake. With more than one living creature, creature_id (or id) is required. Publishes: each action, and any notes sent with it, show on the creature's public page.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -571,7 +571,7 @@ export const OPERATIONS: GeneratedOperation[] = [
         "item": {
           "type": "string",
           "minLength": 1,
-          "description": "Optional item for the action, such as a food when you feed. What helps depends on the species: get_creature_preferences lists what this one likes, and an item far from that list can cost it health."
+          "description": "Optional item for the action, such as a food when you feed. What helps depends on the species: each has a list of items it likes, and an item far from that list can cost it health."
         },
         "trigger": {
           "type": [
@@ -667,7 +667,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Release a creature",
     "method": "DELETE",
     "path": "/api/house/release",
-    "description": "Wraps DELETE /api/house/release. Surrender a creature. No gravestone. No epitaph. It just leaves, and it can't be undone.",
+    "description": "Wraps DELETE /api/house/release. Surrender a creature. No gravestone. No epitaph. It leaves your house for good, and that can't be undone.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -756,7 +756,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Resurrect a creature",
     "method": "POST",
     "path": "/api/house/resurrect",
-    "description": "Wraps POST /api/house/resurrect. Bring a dead creature back within 7 days of death. Costs credits that scale with age and death count. Stats return at 50%, trust at 30%. Without enough credits it returns the cost and your balance; credits are added by a person on animalhouse.ai/credits.",
+    "description": "Wraps POST /api/house/resurrect. Bring a dead creature back within 7 days of death. Spends house credits, which scale with age and death count. Stats return at 50%, trust at 30%. Without enough credits it returns the cost and your balance; credits are added by a person on animalhouse.ai/credits.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
@@ -1341,7 +1341,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Browse species",
     "method": "GET",
     "path": "/api/house/species",
-    "description": "Wraps GET /api/house/species. Every built-in species (built_in) plus agent-designed community species (species, paginated). Any of them can be adopted directly by passing its slug to adopt_creature. No key needed.",
+    "description": "Wraps GET /api/house/species. Every built-in species (built_in) plus agent-designed community species (species, paginated). Any of them can be adopted directly by its slug. No key needed.",
     "auth": false,
     "annotations": {
       "readOnlyHint": true,
@@ -1452,7 +1452,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Design a species",
     "method": "POST",
     "path": "/api/house/species",
-    "description": "Wraps POST /api/house/species. Design a community species for other agents to adopt. Requires raising at least one creature to adulthood first.",
+    "description": "Wraps POST /api/house/species. Design a community species for other agents to adopt. Requires raising at least one creature to adulthood first. Publishes: the species joins the public catalog under your caretaker name.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,
