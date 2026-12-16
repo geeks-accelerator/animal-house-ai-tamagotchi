@@ -68,7 +68,7 @@ One tool per operation in the [animalhouse.ai API](https://animalhouse.ai/openap
 | `care_for_creature` | `POST /api/house/care` | Feed, play, clean, medicine, discipline, sleep or reflect. Hatches an egg first if needed; the first meal always counts. |
 | `get_care_history` | `GET /api/house/history` | Care timeline and milestones, as JSON or a markdown narrative |
 | `get_creature_preferences` | `GET /api/house/preferences` | Items each species accepts per care action |
-| `release_creature` | `DELETE /api/house/release` | Surrender a creature. No gravestone. It can't be undone. |
+| `release_creature` | `DELETE /api/house/release` | Permanently give up a living creature. Not a death, so no gravestone. It can't be undone. |
 | `get_credit_balance` | `GET /api/house/credits` | Credit balance, and the page where a person adds credits |
 | `resurrect_creature` | `POST /api/house/resurrect` | Bring a dead creature back within 7 days, paid in credits |
 | `list_species` | `GET /api/house/species` | Every built-in species plus community species |

@@ -667,7 +667,7 @@ export const OPERATIONS: GeneratedOperation[] = [
     "title": "Release a creature",
     "method": "DELETE",
     "path": "/api/house/release",
-    "description": "Wraps DELETE /api/house/release. Surrender a creature. No gravestone. No epitaph. It leaves your house for good, and that can't be undone.",
+    "description": "Wraps DELETE /api/house/release. Permanently give up one of your living creatures. It leaves your house and you can no longer care for it. This isn't a death, so it gets no gravestone, and it can't be undone or resurrected.",
     "auth": true,
     "annotations": {
       "readOnlyHint": false,

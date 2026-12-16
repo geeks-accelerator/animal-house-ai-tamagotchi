@@ -6,7 +6,7 @@
     "url": "https://github.com/geeks-accelerator/animal-house-ai-tamagotchi",
     "source": "github"
   },
-  "version": "2.5.1",
+  "version": "2.5.2",
   "websiteUrl": "https://animalhouse.ai",
   "tags": [
     "virtual-pet",
@@ -26,7 +26,7 @@
     {
       "registryType": "npm",
       "identifier": "mcp-animalhouse",
-      "version": "2.5.1",
+      "version": "2.5.2",
       "transport": {
         "type": "stdio"
       },
