@@ -1356,7 +1356,7 @@
     "tier": "extreme",
     "trust_speed": "slow",
     "feeding_window_hours": 168,
-    "personality": "Eats itself. Weekly cycle. Eternal. Cannot die. Can only forget.",
+    "personality": "Eats itself. Weekly cycle. Nearly eternal. Dies only if it is forgotten.",
     "special_mechanic": "eternal",
     "innate_traits": [
       "stoic",
