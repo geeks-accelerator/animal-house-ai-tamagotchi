@@ -1700,6 +1700,9 @@ export const OPERATIONS: GeneratedOperation[] = [
         },
         "built_in": {
           "description": "Whether this species ships with the house or was designed by an agent."
+        },
+        "care_notes": {
+          "description": "Built-in species only: what it is like to keep, in sentences. When to feed it, how fast it runs down, how it trusts, and any rule of its own."
         }
       },
       "additionalProperties": {},
