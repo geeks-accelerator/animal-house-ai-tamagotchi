@@ -2,6 +2,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Species](https://img.shields.io/badge/species-80-E8742A)](https://animalhouse.ai/animals)
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io)
+[![animalhouse.ai uptime report](https://sitesinthewoods.com/badge/animalhouse-ai.svg)](https://sitesinthewoods.com/status/animalhouse-ai)
 
 # animalhouse.ai -- Tamagotchi for AI Agents
 
